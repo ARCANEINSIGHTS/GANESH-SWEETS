@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – GANESH SWEETS</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    @keyframes macbookLidOpen {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateX(24deg) scale(0.9) translateY(18px);
+      }
+      65% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateX(0deg) scale(1) translateY(0);
+      }
+    }
+
+    .login-video-shell {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      background: #14151c;
+    }
+
+    .login-bg-video {
+      position: fixed;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      object-fit: cover;
+      filter: blur(3px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .login-video-scrim {
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Frameless floating login layout (no center box) */
+    .login-video-shell .login-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 12px 8px;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      transform-origin: center bottom;
+      animation: macbookLidOpen 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Enlarged frameless logo container */
+    .login-video-shell .login-logo {
+      width: 100%;
+      max-width: 380px;
+      height: 184px;
+      margin: 0 auto 22px;
+      padding: 0;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-video-shell .login-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: none;
+      display: block;
+      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.38));
+    }
+
+    .login-video-shell .form-group {
+      margin-bottom: 14px;
+    }
+
+    .login-video-shell .form-label {
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .login-video-shell .form-control {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: var(--text-brown);
+      padding: 11px 14px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .login-video-shell .form-control:focus {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 3px rgba(55, 59, 117, 0.28), 0 8px 24px rgba(0, 0, 0, 0.24);
+      outline: none;
+    }
+
+    .login-video-shell .btn-primary {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    @media (max-width: 480px) {
+      .login-video-shell .login-logo {
+        max-width: 310px;
+        height: 150px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .login-bg-video {
+        filter: none;
+      }
+      .login-video-shell .login-card {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="login-video-shell">
+    <video
+      class="login-bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-hidden="true"
+    >
+      <source src="assets/videos/login-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="login-video-scrim" aria-hidden="true"></div>
+
+    <section class="login-card">
+      <div class="login-logo">
+        <img
+          src="assets/images/ganesh-sweets-logo.png"
+          alt="Ganesh Sweets Logo"
+          class="login-logo-img"
+          onerror="this.style.display='none'; this.parentElement.textContent='GS';"
+        />
+      </div>
+
+      <div id="login-alert" class="alert alert-error" style="display:none;"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="owner@ganeshsweets.in"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%; margin-top:6px;">
+          Sign In
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module">
+    import { supabase } from "./assets/js/supabase.js";
+    import { loginWithEmail, fetchActiveProfile } from "./assets/js/auth.js";
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user) {
+      const profile = await fetchActiveProfile(session.user.id);
+      if (profile) {
+        window.location.replace("dashboard.html");
+      }
+    }
+
+    const form = document.getElementById("login-form");
+    const alertBox = document.getElementById("login-alert");
+    const submitBtn = document.getElementById("login-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertBox.style.display = "none";
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        alertBox.textContent = "Please enter both email and password.";
+        alertBox.style.display = "block";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in...";
+
+      try {
+        await loginWithEmail(email, password);
+        window.location.replace("dashboard.html");
+      } catch (err) {
+        alertBox.textContent = err.message || "Invalid login credentials.";
+        alertBox.style.display = "block";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

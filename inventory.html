@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory – GANESH SWEETS</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .inv-row-card {
+      display: grid;
+      grid-template-columns:
+        60px
+        minmax(150px, 1.35fr)
+        minmax(105px, 0.85fr)
+        minmax(105px, 0.85fr)
+        minmax(155px, 1.1fr)
+        minmax(115px, 0.85fr)
+        auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .inv-row-card > * {
+      min-width: 0;
+    }
+
+    .inv-row-card:hover {
+      border-color: var(--accent-orange);
+      box-shadow: var(--shadow-md);
+    }
+
+    .inv-thumb-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .inv-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .inv-thumb-initials {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-orange);
+    }
+
+    .inv-prod-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-bottom: 3px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .inv-sub-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
+    .inv-col-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-brown);
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .inv-metric-line {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.5;
+    }
+
+    .inv-metric-line strong {
+      color: var(--text-brown);
+      white-space: nowrap;
+    }
+
+    .inv-stock-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .inv-stock-readout {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-brown);
+      white-space: nowrap;
+    }
+
+    .inv-price-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .inv-price-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #ffffff;
+      width: 100%;
+    }
+
+    .inv-currency-tag {
+      background: var(--bg-cream);
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 6px 7px;
+      border-right: 1px solid var(--border-color);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .inv-price-input {
+      width: 100%;
+      min-width: 54px;
+      border: none;
+      padding: 5px 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-brown);
+      background: transparent;
+    }
+
+    .inv-price-input:focus {
+      outline: none;
+    }
+
+    .inv-price-controls .btn {
+      width: fit-content;
+      white-space: nowrap;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .inv-action-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .inv-action-col .btn {
+      white-space: nowrap;
+      padding: 7px 12px;
+      font-size: 12.5px;
+    }
+
+    .inv-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 68px;
+    }
+
+    @media (max-width: 980px) {
+      .inv-row-card {
+        grid-template-columns: 60px repeat(2, minmax(150px, 1fr));
+      }
+
+      .inv-action-col {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .inv-row-card {
+        grid-template-columns: 56px minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="content-container">
+        <div id="inventory-alert" class="alert" style="display:none;"></div>
+
+        <!-- Admin-only Add Stock Card -->
+        <section id="add-stock-section" class="card" style="margin-bottom:20px; display:none;">
+          <div class="card-header">
+            <h2 class="card-title">Add New Stock (Owner / Admin)</h2>
+          </div>
+          <form id="add-stock-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px; align-items:flex-end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="stock-product-select">Select Product *</label>
+              <select id="stock-product-select" class="form-control" required></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="stock-add-qty">Quantity to Add *</label>
+              <input type="number" step="0.001" min="0.001" id="stock-add-qty" class="form-control" placeholder="e.g., 50" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="stock-add-notes">Notes (Optional)</label>
+              <input type="text" id="stock-add-notes" class="form-control" placeholder="e.g., Morning fresh batch" />
+            </div>
+            <button type="submit" id="add-stock-btn" class="btn btn-primary" style="white-space:nowrap;">+ Add Stock</button>
+          </form>
+        </section>
+
+        <!-- Current Inventory Stock List (Structured Row Layout) -->
+        <section class="card-white" style="background:var(--bg-cream); max-width:100%; overflow:hidden;">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h2 class="card-title">Current Inventory Stock</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input type="text" id="inv-search" class="form-control" style="width:220px; max-width:100%;" placeholder="Search product or category..." />
+              <select id="inv-status-filter" class="form-control" style="width:170px; max-width:100%;">
+                <option value="all">All Stock Status</option>
+                <option value="normal">Normal</option>
+                <option value="low">Low Stock</option>
+                <option value="out">Out of Stock</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="inventory-list-container" class="inv-list-stack">
+            <div class="card-white empty-state">Loading inventory...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/inventory.js"></script>
+</body>
+</html>

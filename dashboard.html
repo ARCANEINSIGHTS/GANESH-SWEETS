@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – GANESH SWEETS</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="content-container">
+        <div id="dashboard-alert" class="alert alert-error" style="display:none;"></div>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label" id="kpi-sales-label">Today's Sales</span>
+            <span class="kpi-value" id="kpi-sales-value">₹0.00</span>
+            <span class="kpi-sub" id="kpi-orders-count">0 orders</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Low Stock Items</span>
+            <span class="kpi-value" id="kpi-low-stock-count">0</span>
+            <span class="kpi-sub">Needs attention</span>
+          </div>
+
+          <div class="kpi-card" id="kpi-customers-card">
+            <span class="kpi-label">Total Customers</span>
+            <span class="kpi-value" id="kpi-customers-count">0</span>
+            <span class="kpi-sub">Registered shop customers</span>
+          </div>
+
+          <div class="kpi-card" id="kpi-stock-value-card">
+            <span class="kpi-label">Inventory Stock Value</span>
+            <span class="kpi-value" id="kpi-stock-value">₹0.00</span>
+            <span class="kpi-sub">Based on selling price</span>
+          </div>
+        </section>
+
+        <!-- Smooth Wave Sales Chart + Low Stock Alerts -->
+        <section class="dashboard-single-col">
+          <div class="chart-showcase-card">
+            <div class="chart-header-meta">
+              <h2 class="card-title" id="sales-chart-title">Today's Sales Trend</h2>
+              <span class="chart-legend-pill">
+                <span class="chart-legend-dot"></span>
+                <span>Hourly Revenue (₹)</span>
+              </span>
+            </div>
+            <div class="chart-box">
+              <canvas id="salesChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card-white alerts-showcase-card">
+            <div class="card-header">
+              <h2 class="card-title">Low Stock Alerts</h2>
+              <a href="inventory.html" class="btn btn-secondary btn-sm">View Inventory</a>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="low-stock-tbody">
+                  <tr><td colspan="3" class="empty-state">Loading stock alerts...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GANESH SWEETS – Shop Management System</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card" style="text-align:center;">
+      <div class="login-logo">GS</div>
+      <h1 class="login-title">GANESH SWEETS</h1>
+      <p class="login-subtitle">Loading shop workspace...</p>
+    </div>
+  </div>
+  <script type="module">
+    import { supabase } from "./assets/js/supabase.js";
+    import { fetchActiveProfile } from "./assets/js/auth.js";
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user) {
+      const profile = await fetchActiveProfile(session.user.id);
+      if (profile) {
+        window.location.replace("dashboard.html");
+      } else {
+        await supabase.auth.signOut();
+        window.location.replace("login.html");
+      }
+    } else {
+      window.location.replace("login.html");
+    }
+  </script>
+</body>
+</html>

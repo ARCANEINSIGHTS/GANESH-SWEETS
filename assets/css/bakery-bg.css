@@ -1,0 +1,64 @@
+.login-page {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f0f0fa 0%, #e4e5f7 55%, #f0f0fa 100%);
+}
+
+.bakery-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.92;
+}
+
+.bakery-scene-svg {
+  width: 100%;
+  height: 100%;
+  min-width: 100vw;
+  min-height: 100vh;
+  object-fit: cover;
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+/* Smooth cross-fade between Bread Act and Cake Act */
+.bakery-act {
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bakery-act.is-active {
+  opacity: 1;
+}
+
+/* Clay tactile squiggle & wobble */
+@keyframes clayWobble {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(0.4deg);
+  }
+}
+
+.clay-float {
+  animation: clayWobble 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bakery-act,
+  .clay-float {
+    transition: none !important;
+    animation: none !important;
+  }
+}

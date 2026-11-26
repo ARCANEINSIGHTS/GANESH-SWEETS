@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings – GANESH SWEETS</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="content-container">
+        <div id="settings-alert" class="alert" style="display:none;"></div>
+
+        <section class="card-white" style="max-width:780px;">
+          <div class="card-header">
+            <h2 class="card-title">Shop Profile, Tax &amp; Inventory Settings</h2>
+          </div>
+
+          <form id="settings-form">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="set-shop-name">Shop Name *</label>
+                <input type="text" id="set-shop-name" class="form-control" required />
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="set-phone">Contact Phone</label>
+                <input type="text" id="set-phone" class="form-control" />
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="set-gstin">GSTIN (Optional)</label>
+                <input type="text" id="set-gstin" class="form-control" />
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="set-timezone">Timezone</label>
+                <input type="text" id="set-timezone" class="form-control" value="Asia/Kolkata" />
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="set-threshold">Default Low Stock Threshold</label>
+                <input type="number" step="0.001" min="0" id="set-threshold" class="form-control" />
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="set-gst-rate">GST Rate (%)</label>
+                <input type="number" step="0.01" min="0" max="100" id="set-gst-rate" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:14px;">
+              <label class="form-label" for="set-address">Shop Address</label>
+              <textarea id="set-address" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:20px; margin-bottom:16px;">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; cursor:pointer;">
+                <input type="checkbox" id="set-gst-enabled" />
+                Enable GST calculation on bills
+              </label>
+
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; cursor:pointer;">
+                <input type="checkbox" id="set-wa-cloud" />
+                Enable WhatsApp Cloud API button (requires Edge Function secrets)
+              </label>
+            </div>
+
+            <button type="submit" id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/settings.js"></script>
+</body>
+</html>

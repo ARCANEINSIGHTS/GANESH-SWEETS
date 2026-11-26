@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales History – GANESH SWEETS</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="content-container">
+        <div id="sales-alert" class="alert alert-error" style="display:none;"></div>
+
+        <section class="card" style="margin-bottom:20px;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="sales-search">Invoice or Customer</label>
+              <input type="text" id="sales-search" class="form-control" placeholder="GS-... or name" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="sales-payment-filter">Payment Method</label>
+              <select id="sales-payment-filter" class="form-control">
+                <option value="">All Methods</option>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="sales-from-date">From Date</label>
+              <input type="date" id="sales-from-date" class="form-control" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="sales-to-date">To Date</label>
+              <input type="date" id="sales-to-date" class="form-control" />
+            </div>
+            <button type="button" id="apply-sales-filters" class="btn btn-primary">Filter</button>
+          </div>
+        </section>
+
+        <section class="card-white" style="margin-bottom:20px;">
+          <div class="card-header">
+            <h2 class="card-title" id="sales-list-heading">Sales Invoices</h2>
+            <span id="sales-total-badge" class="badge badge-orange">0 Invoices</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Date &amp; Time</th>
+                  <th>Customer</th>
+                  <th>Billed By</th>
+                  <th>Payment</th>
+                  <th>Grand Total</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sales-tbody">
+                <tr><td colspan="7" class="empty-state">Loading sales...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Invoice Details & Actions Panel -->
+        <section id="invoice-detail-panel" class="card-white" style="display:none; border:2px solid var(--accent-orange);">
+          <div class="card-header">
+            <h2 class="card-title" id="inv-detail-title">Invoice Details</h2>
+            <button type="button" id="close-inv-detail" class="btn btn-secondary btn-sm">Close</button>
+          </div>
+
+          <div id="inv-detail-meta" style="font-size:14px; margin-bottom:14px; color:var(--text-muted);"></div>
+
+          <div class="table-wrap" style="margin-bottom:16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Unit Price</th>
+                  <th>Line Total</th>
+                </tr>
+              </thead>
+              <tbody id="inv-detail-items"></tbody>
+            </table>
+          </div>
+
+          <div id="inv-detail-totals" style="max-width:300px; margin-left:auto; font-size:14px; margin-bottom:16px;"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" id="detail-pdf-btn" class="btn btn-primary">Download PDF Invoice</button>
+            <button type="button" id="detail-print-btn" class="btn btn-secondary">Print Invoice</button>
+            <button type="button" id="detail-wa-btn" class="btn btn-primary">Send WhatsApp Message</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/sales.js"></script>
+</body>
+</html>

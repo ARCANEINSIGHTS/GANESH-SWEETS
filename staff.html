@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Management – GANESH SWEETS</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="content-container">
+        <div id="staff-alert" class="alert" style="display:none;"></div>
+
+        <section class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <h2 class="card-title">Create Staff / Cashier Account</h2>
+          </div>
+          <form id="create-staff-form">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="staff-name">Full Name *</label>
+                <input type="text" id="staff-name" class="form-control" placeholder="Staff member name" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="staff-email">Login Email *</label>
+                <input type="email" id="staff-email" class="form-control" placeholder="staff@ganeshsweets.in" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="staff-password">Initial Password (min 8 chars) *</label>
+                <input type="password" id="staff-password" class="form-control" minlength="8" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="staff-phone">Phone (Optional)</label>
+                <input type="tel" id="staff-phone" class="form-control" placeholder="9876543210" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="staff-role">Role</label>
+                <select id="staff-role" class="form-control">
+                  <option value="staff">Cashier / Staff</option>
+                  <option value="admin">Owner / Admin</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <button type="submit" id="create-staff-btn" class="btn btn-primary">+ Create Staff Account</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card-white">
+          <div class="card-header">
+            <h2 class="card-title">Shop Team Accounts</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staff-tbody">
+                <tr><td colspan="6" class="empty-state">Loading staff...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/staff.js"></script>
+</body>
+</html>

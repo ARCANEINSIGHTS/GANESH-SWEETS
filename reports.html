@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports – GANESH SWEETS</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="content-container">
+        <div id="reports-alert" class="alert alert-error" style="display:none;"></div>
+
+        <section class="card" style="margin-bottom:20px;">
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="rep-start">Start Date</label>
+                <input type="date" id="rep-start" class="form-control" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="rep-end">End Date</label>
+                <input type="date" id="rep-end" class="form-control" />
+              </div>
+              <button type="button" id="run-report-btn" class="btn btn-primary">Generate Report</button>
+            </div>
+            <button type="button" id="export-csv-btn" class="btn btn-secondary">Export Sales CSV</button>
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Gross Revenue</span>
+            <span class="kpi-value" id="rep-revenue">₹0.00</span>
+            <span class="kpi-sub" id="rep-order-count">0 orders</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Estimated Gross Profit</span>
+            <span class="kpi-value" id="rep-profit">₹0.00</span>
+            <span class="kpi-sub">Based on item cost snapshots</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Discounts Given</span>
+            <span class="kpi-value" id="rep-discount">₹0.00</span>
+            <span class="kpi-sub">Across selected period</span>
+          </div>
+        </section>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:18px;">
+          <section class="card-white">
+            <div class="card-header">
+              <h2 class="card-title">Payment Method Breakdown</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Orders</th>
+                    <th>Total Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="payment-breakdown-tbody">
+                  <tr><td colspan="3" class="empty-state">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card-white">
+            <div class="card-header">
+              <h2 class="card-title">Top Selling Products</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Qty Sold</th>
+                    <th>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="top-products-tbody">
+                  <tr><td colspan="3" class="empty-state">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/reports.js"></script>
+</body>
+</html>
