@@ -12,15 +12,21 @@ import {
 let authCtx = null;
 let salesRows = [];
 let activeInvoiceData = null;
+let isDeletingSale = false;
 
-function showError(msg) {
+function showAlert(msg, isError = false) {
   const el = document.getElementById("sales-alert");
+  el.className = isError ? "alert alert-error" : "alert alert-success";
   el.textContent = msg;
   el.style.display = "block";
 }
 
-async function loadSales() {
+function hideAlert() {
   document.getElementById("sales-alert").style.display = "none";
+}
+
+async function loadSales() {
+  hideAlert();
 
   let query = supabase
     .from("sales")
@@ -49,7 +55,7 @@ async function loadSales() {
 
   const { data, error } = await query;
   if (error) {
-    showError(error.message);
+    showAlert(error.message, true);
     return;
   }
 
@@ -133,11 +139,64 @@ async function openInvoiceDetail(saleId) {
       <div class="summary-row total"><span>Grand Total</span><span style="color:var(--accent-orange);">${formatINR(sale.grand_total)}</span></div>
     `;
 
+    const deleteBtn = document.getElementById("detail-delete-btn");
+    if (deleteBtn) {
+      deleteBtn.style.display = isAdminRole(authCtx?.profile) ? "inline-flex" : "none";
+      deleteBtn.disabled = false;
+      deleteBtn.textContent = "Delete Bill";
+    }
+
     const panel = document.getElementById("invoice-detail-panel");
     panel.style.display = "block";
     panel.scrollIntoView({ behavior: "smooth" });
   } catch (err) {
-    showError(err.message);
+    showAlert(err.message, true);
+  }
+}
+
+async function handleDeleteActiveInvoice() {
+  if (!activeInvoiceData?.sale?.id || isDeletingSale) return;
+  if (!isAdminRole(authCtx?.profile)) {
+    showAlert("Only Owner / Admin can delete bills.", true);
+    return;
+  }
+
+  const saleId = activeInvoiceData.sale.id;
+  const invNum = activeInvoiceData.sale.invoice_number || "this invoice";
+
+  const confirmed = confirm(
+    `Delete Invoice ${invNum}? This will restore item stock and update sales and customer totals.`
+  );
+  if (!confirmed) return;
+
+  isDeletingSale = true;
+  const deleteBtn = document.getElementById("detail-delete-btn");
+  if (deleteBtn) {
+    deleteBtn.disabled = true;
+    deleteBtn.textContent = "Deleting...";
+  }
+
+  try {
+    const { error } = await supabase.rpc("delete_sale", {
+      p_sale_id: saleId,
+    });
+    if (error) throw error;
+
+    activeInvoiceData = null;
+    document.getElementById("invoice-detail-panel").style.display = "none";
+    await loadSales();
+    showAlert(
+      `Invoice ${invNum} deleted. Item stock, sales totals, and customer records have been updated.`
+    );
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    showAlert(err.message || "Failed to delete bill.", true);
+    if (deleteBtn) {
+      deleteBtn.disabled = false;
+      deleteBtn.textContent = "Delete Bill";
+    }
+  } finally {
+    isDeletingSale = false;
   }
 }
 
@@ -201,6 +260,8 @@ async function init() {
     const phone = sale.customers?.whatsapp_number || sale.customers?.mobile_normalized || "";
     openWhatsAppClickToChat({ phone, message: msg });
   });
+
+  document.getElementById("detail-delete-btn").addEventListener("click", handleDeleteActiveInvoice);
 
   await loadSales();
 }

@@ -22,6 +22,37 @@ function getStockStatus(stock, minLevel) {
   return { key: "normal", label: "In Stock", badgeClass: "badge-green" };
 }
 
+function getTodayDateString(timeZone) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+function formatExpiryBadge(expiryDate, timeZone) {
+  if (!expiryDate) {
+    return `<strong>—</strong>`;
+  }
+
+  const todayStr = getTodayDateString(timeZone);
+  const formatted = new Date(`${expiryDate}T00:00:00`).toLocaleDateString("en-IN", {
+    timeZone,
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+
+  if (expiryDate < todayStr) {
+    return `<span class="badge badge-red">Expired • ${escapeHTML(formatted)}</span>`;
+  }
+  if (expiryDate === todayStr) {
+    return `<span class="badge badge-orange">Today • ${escapeHTML(formatted)}</span>`;
+  }
+  return `<strong>${escapeHTML(formatted)}</strong>`;
+}
+
 function getInitials(name) {
   const parts = String(name || "GS").trim().split(/\s+/);
   return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "GS";
@@ -51,7 +82,7 @@ async function loadInventory() {
     .from("products")
     .select(`
       id, name, selling_price, purchase_price, current_stock, unit,
-      min_stock_level, image_url, updated_at,
+      min_stock_level, expiry_date, image_url, updated_at,
       categories ( name )
     `)
     .eq("is_active", true)
@@ -136,6 +167,7 @@ function renderInventoryList() {
             <div class="inv-sub-meta">
               Category: <strong>${escapeHTML(p.categories?.name || "Uncategorized")}</strong><br/>
               Unit: <strong>${unit}</strong> • Alert ≤ ${formatQty(p.min_stock_level)} ${unit}<br/>
+              Expiry: ${formatExpiryBadge(p.expiry_date, tz)}<br/>
               Updated: ${escapeHTML(updated)}
             </div>
           </div>

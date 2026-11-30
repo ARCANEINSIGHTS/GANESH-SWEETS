@@ -35,12 +35,14 @@ function openProductModal(prod = null) {
     document.getElementById("prod-purchase-price").value = prod.purchase_price ?? "";
     document.getElementById("prod-unit").value = prod.unit;
     document.getElementById("prod-min-stock").value = prod.min_stock_level;
+    document.getElementById("prod-expiry-date").value = prod.expiry_date || "";
   } else {
     titleEl.textContent = "Add New Product";
     saveBtn.textContent = "Save Product";
     initialStockGroup.style.display = "flex";
     document.getElementById("prod-min-stock").value =
       authCtx?.shopSettings?.default_low_stock_threshold ?? 15;
+    document.getElementById("prod-expiry-date").value = "";
   }
 
   modal.classList.add("open");
@@ -106,7 +108,7 @@ async function loadProducts() {
     .from("products")
     .select(`
       id, name, category_id, selling_price, purchase_price,
-      current_stock, unit, min_stock_level, image_url, is_active,
+      current_stock, unit, min_stock_level, expiry_date, image_url, is_active,
       categories ( id, name )
     `)
     .eq("is_active", true)
@@ -313,6 +315,8 @@ async function init() {
       const purchasePrice = purchaseRaw === "" ? null : Number(purchaseRaw);
       const unit = document.getElementById("prod-unit").value.trim() || "Kg";
       const minStock = Number(document.getElementById("prod-min-stock").value || 15);
+      const expiryRaw = document.getElementById("prod-expiry-date").value.trim();
+      const expiryDate = expiryRaw ? expiryRaw : null;
       const imageFile = document.getElementById("prod-image").files[0];
 
       if (!name || Number.isNaN(sellingPrice) || sellingPrice < 0) {
@@ -329,6 +333,7 @@ async function init() {
           purchase_price: purchasePrice,
           unit,
           min_stock_level: minStock,
+          expiry_date: expiryDate,
         };
         if (uploadedUrl) updates.image_url = uploadedUrl;
 
@@ -346,7 +351,7 @@ async function init() {
         showAlert(`Product "${updatedRow.name}" updated.`);
       } else {
         const initialStock = Number(document.getElementById("prod-initial-stock").value || 0);
-        const { error } = await supabase.rpc("create_product_with_stock", {
+        const { data: createdRow, error } = await supabase.rpc("create_product_with_stock", {
           p_name: name,
           p_category_id: categoryId,
           p_selling_price: sellingPrice,
@@ -357,6 +362,25 @@ async function init() {
           p_image_url: uploadedUrl,
         });
         if (error) throw error;
+
+        // Safely set expiry_date if provided without breaking RPC signature
+        if (expiryDate) {
+          const createdId = createdRow?.id || createdRow?.product_id;
+          if (createdId) {
+            await supabase
+              .from("products")
+              .update({ expiry_date: expiryDate })
+              .eq("id", createdId);
+          } else {
+            await supabase
+              .from("products")
+              .update({ expiry_date: expiryDate })
+              .eq("name", name)
+              .eq("shop_id", authCtx.profile.shop_id)
+              .order("created_at", { ascending: false })
+              .limit(1);
+          }
+        }
 
         closeProductModal();
         showAlert(`Product "${name}" added.`);
